@@ -1,0 +1,40 @@
+server:
+  port: ${PORT:8080}
+
+spring:
+  application:
+    name: krikbuzz-backend
+  datasource:
+    url: ${DATABASE_URL:jdbc:postgresql://localhost:5432/krikbuzz}
+    username: ${DATABASE_USERNAME:postgres}
+    password: ${DATABASE_PASSWORD:postgres}
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    hibernate:
+      ddl-auto: ${DDL_AUTO:update}
+    open-in-view: false
+    properties:
+      hibernate:
+        format_sql: false
+
+app:
+  jwt:
+    secret: ${JWT_SECRET:krikbuzz-super-secret-signing-key-change-in-production-32bytes-min}
+    expiration-ms: ${JWT_EXPIRATION_MS:86400000}
+  cors:
+    allowed-origins: ${CORS_ORIGINS:http://localhost:5173,http://127.0.0.1:5173,http://localhost:3000}
+  simulator:
+    interval-ms: ${SIMULATOR_INTERVAL_MS:2000}
+  ai:
+    gemini-api-key: ${GEMINI_API_KEY:}
+    gemini-model: ${GEMINI_MODEL:gemini-2.0-flash}
+    groq-api-key: ${GROQ_API_KEY:}
+    groq-model: ${GROQ_MODEL:llama-3.1-8b-instant}
+    commentary-enabled: ${AI_COMMENTARY_ENABLED:true}
+  seed:
+    admin-email: ${ADMIN_EMAIL:admin@krikbuzz.local}
+    admin-password: ${ADMIN_PASSWORD:Admin@123}
+    admin-name: ${ADMIN_NAME:Match Admin}
+    fan-email: ${FAN_EMAIL:fan@krikbuzz.local}
+    fan-password: ${FAN_PASSWORD:Fan@123}
+    fan-name: ${FAN_NAME:Cricket Fan}
